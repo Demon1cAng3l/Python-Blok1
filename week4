@@ -1,0 +1,73 @@
+class Game:
+    def __init__(self, naam, prijs):
+        self.naam = naam
+        self.prijs = prijs
+
+    def __str__(self):
+        return f"Game: {self.naam} €{self.prijs:.2f}"
+
+
+class Wishlist:
+    def __init__(self, naam):
+        self.naam = naam
+        self.spellen = []
+
+    def voeg_toe(self, game):
+        self.spellen.append(game)
+
+    def verwijder(self, naam):
+        for spel in self.spellen:
+            if spel.naam.lower() == naam.lower():
+                self.spellen.remove(spel)
+                return True
+        return False
+
+    def toon_spellen(self):
+        if not self.spellen:
+            print("De wishlist is leeg.")
+        else:
+            for spel in self.spellen:
+                print(spel)
+
+    def totaalprijs(self):
+        return sum(spel.prijs for spel in self.spellen)
+
+
+def main():
+    wishlist = Wishlist("Mijn Steam Wishlist")
+
+    while True:
+        print("\nWat wil je doen?")
+        print("1) Spellen bekijken")
+        print("2) Totaalprijs berekenen")
+        print("3) Spel toevoegen")
+        print("4) Spel verwijderen")
+        keuze = input("Voer je keuze in (1-4): ")
+
+        match keuze:
+            case "1":
+                wishlist.toon_spellen()
+            case "2":
+                totaal = wishlist.totaalprijs()
+                print(f"Totaalprijs van wishlist: €{totaal:.2f}")
+            case "3":
+                naam = input("Naam van het spel: ")
+                try:
+                    prijs = float(input("Prijs van het spel: "))
+                    wishlist.voeg_toe(Game(naam, prijs))
+                    print(f"{naam} toegevoegd aan wishlist.")
+                except ValueError:
+                    print("Ongeldige prijs. Probeer opnieuw.")
+            case "4":
+                naam = input("Naam van het spel om te verwijderen: ")
+                if wishlist.verwijder(naam):
+                    print(f"{naam} verwijderd uit wishlist.")
+                else:
+                    print(f"{naam} niet gevonden in wishlist.")
+            case _:
+                totaal = wishlist.totaalprijs()
+                print(f"Ongeldige invoer. Totaalprijs: €{totaal:.2f}")
+
+
+if __name__ == "__main__":
+    main()
